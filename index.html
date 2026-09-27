@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="modes">
+      <button class="mode-btn active" data-mode="pomodoro">pomodoro</button>
+      <button class="mode-btn" data-mode="shortBreak">short break</button>
+      <button class="mode-btn" data-mode="longBreak">long break</button>
+    </div>
+
+    <div class="time" id="time">30:00</div>
+    <div class="dots" id="dots"></div>
+
+    <div class="controls">
+      <button class="start-btn" id="startBtn">start</button>
+      <button class="icon-btn" id="resetBtn" title="Reset">⟳</button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+      <button class="icon-btn" id="fullscreenBtn" title="Toggle fullscreen (⌘F)">⛶</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="settings-panel">
+      <button class="close-btn" id="closeBtn">✕</button>
+      <div class="settings-grid">
+        <div class="settings-col">
+          <label>Pomodoro</label>
+          <input type="number" id="pomodoroInput" min="1" />
+          <span class="unit">minutes</span>
+        </div>
+        <div class="settings-col">
+          <label>Short Break</label>
+          <input type="number" id="shortBreakInput" min="1" />
+          <span class="unit">minutes</span>
+        </div>
+        <div class="settings-col">
+          <label>Long Break</label>
+          <input type="number" id="longBreakInput" min="1" />
+          <span class="unit">minutes</span>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="sequenceToggle" />
+          <span class="slider"></span>
+        </label>
+        <div class="toggle-text">
+          <div>Use the Pomodoro sequence: Pomodoro → short break, repeat 4x, then one long break</div>
+          <div class="sub">Number of Pomodoros complete is indicated with dots under 'Pomodoro'</div>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn-secondary" id="cancelBtn">Close</button>
+        <button class="btn-primary" id="saveBtn">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
