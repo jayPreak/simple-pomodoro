@@ -33,6 +33,7 @@ let secondsLeft = config.pomodoro * 60;
 let running = false;
 let intervalId = null;
 let pomodorosCompleted = 0;
+let endTime = null;
 
 function minutesFor(mode) {
   return config[mode] * 60;
@@ -78,14 +79,15 @@ function startTimer() {
   running = true;
   startBtn.textContent = 'pause';
   startBtn.classList.add('running');
+  endTime = Date.now() + secondsLeft * 1000;
   intervalId = setInterval(() => {
-    secondsLeft -= 1;
+    secondsLeft = Math.max(0, Math.round((endTime - Date.now()) / 1000));
     if (secondsLeft <= 0) {
       handleTimerEnd();
       return;
     }
     renderTime();
-  }, 1000);
+  }, 250);
 }
 
 function playAlarmSound() {

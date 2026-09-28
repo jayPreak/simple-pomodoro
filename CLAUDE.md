@@ -38,6 +38,13 @@ open /Applications/Pomodoro.app
 
 There is no automated test suite. Verify changes by running `npm start` and manually exercising: start/pause/reset, switching modes, changing settings, letting a short timer (e.g. set Pomodoro to 1 minute in settings) run out to confirm the notification/dock flash/alarm still fire, and toggling fullscreen.
 
+## Versioning
+
+- `package.json`'s `version` and `build.productName` (e.g. `Pomodoro v1.1`) are bumped together on every release that gets built and installed to `/Applications`, so the installed `.app` name always shows its version.
+- Small/incremental updates (bug fixes, tweaks): bump the minor number — `v1.0` → `v1.1` → `v1.2`.
+- Big updates (new features, breaking changes, major rewrites): bump the major number and reset minor to 0 — `v1.x` → `v2.0`.
+- Keep `package.json`'s semver `version` field aligned with the productName suffix (e.g. `productName: "Pomodoro v1.1"` ↔ `version: "1.1.0"`).
+
 ## Conventions
 
 - No external UI framework — keep the renderer vanilla JS/CSS. Don't introduce React/Vue/etc. for this size of app without discussing it first.

@@ -52,6 +52,10 @@ The `.dmg` will be in `dist/`.
 3. Click the gear (⚙) icon to open settings and change durations or enable the Pomodoro sequence.
 4. Click the fullscreen (⛶) icon, or press `⌘F`, to go fullscreen.
 
+## Versioning
+
+The installed app is named with its version, e.g. `Pomodoro v1.1.app`. Small updates bump the minor version (`v1.0` → `v1.1`); big updates bump the major version (`v1.x` → `v2.0`). See `CLAUDE.md` for the exact convention.
+
 ## Tech
 
 - [Electron](https://www.electronjs.org/) — desktop shell
