@@ -5,41 +5,131 @@
   <title>Pomodoro</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-mode="pomodoro">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5.5a1 1 0 0 1 2 0v13a1 1 0 0 1-2 0v-13Zm4.4 6.1 8.1-5.7a.8.8 0 0 1 1.3.65v11.9a.8.8 0 0 1-1.3.65l-8.1-5.7a.8.8 0 0 1 0-1.3Z" fill="currentColor"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5.5a1 1 0 0 0-2 0v13a1 1 0 0 0 2 0v-13Zm-4.4 6.1L5.5 5.9a.8.8 0 0 0-1.3.65v11.9a.8.8 0 0 0 1.3.65l8.1-5.7a.8.8 0 0 0 0-1.3Z" fill="currentColor"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4.5V8.5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h0a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v0a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="wallpaper" aria-hidden="true">
+    <video id="wpVideo" muted loop playsinline disablepictureinpicture hidden></video>
+    <img id="wpImage" alt="" hidden />
+    <canvas id="wpCanvas"></canvas>
+    <canvas id="wpPrev"></canvas>
+    <div class="scrim"></div>
+  </div>
+
   <div class="app">
-    <div class="modes">
-      <button class="mode-btn active" data-mode="pomodoro">pomodoro</button>
-      <button class="mode-btn" data-mode="shortBreak">short break</button>
-      <button class="mode-btn" data-mode="longBreak">long break</button>
+    <div class="modes" role="tablist" aria-label="Timer mode">
+      <button class="mode-btn active" data-mode="pomodoro" role="tab" aria-selected="true">Focus</button>
+      <button class="mode-btn" data-mode="shortBreak" role="tab" aria-selected="false">Short break</button>
+      <button class="mode-btn" data-mode="longBreak" role="tab" aria-selected="false">Long break</button>
     </div>
 
-    <div class="time" id="time">30:00</div>
-    <div class="dots" id="dots"></div>
+    <div class="clock">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ring-track" cx="100" cy="100" r="92" />
+        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="92" />
+      </svg>
+      <div class="clock-inner">
+        <div class="mode-label" id="modeLabel">Focus</div>
+        <div class="time" id="time">30:00</div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
 
     <div class="controls">
-      <button class="start-btn" id="startBtn">start</button>
-      <button class="icon-btn" id="resetBtn" title="Reset">⟳</button>
-      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
-      <button class="icon-btn" id="fullscreenBtn" title="Toggle fullscreen (⌘F)">⛶</button>
+      <button class="icon-btn" id="resetBtn" title="Reset" aria-label="Reset"><svg class="i"><use href="#i-reset"/></svg></button>
+      <button class="start-btn" id="startBtn">Start</button>
+      <button class="icon-btn" id="wallpaperBtn" title="Wallpapers" aria-label="Wallpapers" aria-expanded="false"><svg class="i"><use href="#i-image"/></svg></button>
+      <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+      <button class="icon-btn" id="fullscreenBtn" title="Toggle fullscreen (⌘F)" aria-label="Toggle fullscreen"><svg class="i"><use href="#i-expand"/></svg></button>
     </div>
   </div>
 
-  <div class="overlay" id="overlay">
+  <div class="wp-panel" id="wpPanel" role="dialog" aria-label="Wallpapers" hidden>
+    <div class="wp-head">
+      <span>Wallpapers</span>
+      <label class="wp-auto">
+        <span>Auto-change</span>
+        <span class="switch">
+          <input type="checkbox" id="wpAuto" />
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+    <div class="wp-grid" id="wpGrid"></div>
+    <div class="wp-actions">
+      <button class="wp-act" id="wpImport" title="Copy files into the app">Import files</button>
+      <button class="wp-act" id="wpLink" title="Use files in place, nothing is copied">Link files</button>
+      <button class="wp-act" id="wpUrlBtn" title="Stream a video from a link, nothing is saved">From URL</button>
+    </div>
+    <div class="wp-url" id="wpUrlRow" hidden>
+      <input type="url" id="wpUrl" placeholder="https://…/wallpaper.mp4" spellcheck="false" />
+      <button class="wp-act primary" id="wpUrlAdd">Add</button>
+    </div>
+  </div>
+
+  <div class="spotify" id="spotify" hidden>
+    <div class="spotify-bg" id="spotifyBg"></div>
+    <div class="spotify-main">
+      <div class="spotify-art-wrap">
+        <img class="spotify-art" id="spotifyArt" alt="" hidden />
+      </div>
+      <div class="spotify-info">
+        <div class="spotify-now"><span class="eq" id="spotifyEq"><i></i><i></i><i></i></span>Now playing</div>
+        <div class="marquee"><div class="spotify-track" id="spotifyTrack"></div></div>
+        <div class="spotify-artist" id="spotifyArtist"></div>
+      </div>
+      <div class="spotify-controls">
+        <button class="spotify-skip" id="spotifyPrev" title="Previous" aria-label="Previous"><svg class="i"><use href="#i-prev"/></svg></button>
+        <button class="spotify-btn" id="spotifyBtn" title="Play/Pause Spotify" aria-label="Play or pause"><svg class="i"><use id="spotifyIcon" href="#i-play"/></svg></button>
+        <button class="spotify-skip" id="spotifyNext" title="Next" aria-label="Next"><svg class="i"><use href="#i-next"/></svg></button>
+      </div>
+    </div>
+    <div class="spotify-progress">
+      <span class="ptime" id="spotifyPos">0:00</span>
+      <div class="pbar" id="spotifyBar"><div class="pfill" id="spotifyFill"></div></div>
+      <span class="ptime" id="spotifyDur">0:00</span>
+    </div>
+    <div class="spotify-vol-row">
+      <button class="vol-btn" id="spotifyMute" title="Mute" aria-label="Mute"><svg class="i"><use id="spotifyVolIcon" href="#i-vol"/></svg></button>
+      <input type="range" id="spotifyVol" min="0" max="100" value="50" aria-label="Spotify volume" />
+      <div class="vol-presets" id="volPresets">
+        <button data-v="10">10%</button><button data-v="25">25%</button><button data-v="50">50%</button><button data-v="75">75%</button><button data-v="100">100%</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Settings">
     <div class="settings-panel">
-      <button class="close-btn" id="closeBtn">✕</button>
+      <button class="close-btn" id="closeBtn" aria-label="Close settings"><svg class="i"><use href="#i-close"/></svg></button>
+      <h2 class="settings-title">Settings</h2>
       <div class="settings-grid">
         <div class="settings-col">
-          <label>Pomodoro</label>
+          <label for="pomodoroInput">Pomodoro</label>
           <input type="number" id="pomodoroInput" min="1" />
           <span class="unit">minutes</span>
         </div>
         <div class="settings-col">
-          <label>Short Break</label>
+          <label for="shortBreakInput">Short Break</label>
           <input type="number" id="shortBreakInput" min="1" />
           <span class="unit">minutes</span>
         </div>
         <div class="settings-col">
-          <label>Long Break</label>
+          <label for="longBreakInput">Long Break</label>
           <input type="number" id="longBreakInput" min="1" />
           <span class="unit">minutes</span>
         </div>
@@ -52,7 +142,59 @@
         </label>
         <div class="toggle-text">
           <div>Use the Pomodoro sequence: Pomodoro → short break, repeat 4x, then one long break</div>
-          <div class="sub">Number of Pomodoros complete is indicated with dots under 'Pomodoro'</div>
+          <div class="sub">Number of Pomodoros complete is indicated with dots under the timer</div>
+        </div>
+      </div>
+
+      <h3 class="settings-sub">Wallpapers</h3>
+      <div class="settings-grid wp-settings">
+        <div class="settings-col">
+          <label for="wpInterval">Change every</label>
+          <select id="wpInterval">
+            <option value="15">15 seconds</option>
+            <option value="30">30 seconds</option>
+            <option value="60">1 minute</option>
+            <option value="120">2 minutes</option>
+            <option value="300">5 minutes</option>
+            <option value="600">10 minutes</option>
+            <option value="1800">30 minutes</option>
+            <option value="3600">1 hour</option>
+          </select>
+        </div>
+        <div class="settings-col">
+          <label for="wpOrder">Order</label>
+          <select id="wpOrder">
+            <option value="sequence">In order</option>
+            <option value="shuffle">Shuffle</option>
+          </select>
+        </div>
+        <div class="settings-col">
+          <label for="wpSource">Use</label>
+          <select id="wpSource">
+            <option value="all">All</option>
+            <option value="builtin">Built-in only</option>
+            <option value="custom">Imported only</option>
+          </select>
+        </div>
+      </div>
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="wpAutoSetting" />
+          <span class="slider"></span>
+        </label>
+        <div class="toggle-text">
+          <div>Auto-change wallpapers</div>
+          <div class="sub">Rotates using the interval, order and source above</div>
+        </div>
+      </div>
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="freezeToggle" />
+          <span class="slider"></span>
+        </label>
+        <div class="toggle-text">
+          <div>Pause wallpaper when the window isn't focused</div>
+          <div class="sub">Saves battery and memory; resumes when you come back</div>
         </div>
       </div>
 
@@ -63,6 +205,7 @@
     </div>
   </div>
 
+  <script src="wallpapers.js"></script>
   <script src="renderer.js"></script>
 </body>
 </html>

@@ -1,19 +1,26 @@
 {
   "name": "pomodoro",
-  "version": "1.1.0",
+  "version": "4.4.0",
   "description": "Simple macOS Pomodoro timer app",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --mac"
+    "dist": "electron-builder --mac",
+    "web:dev": "node scripts/sync-web.js && next dev",
+    "dev": "node scripts/sync-web.js && next dev",
+    "build": "node scripts/sync-web.js && next build",
+    "web:start": "next start"
   },
   "devDependencies": {
     "electron": "^32.0.0",
-    "electron-builder": "^25.0.0"
+    "electron-builder": "^25.0.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "build": {
     "appId": "com.jaypreak.pomodoro",
-    "productName": "Pomodoro v1.1",
+    "productName": "Pomodoro v4.4",
     "mac": {
       "category": "public.app-category.productivity",
       "target": "dmg"
@@ -23,6 +30,7 @@
       "preload.js",
       "index.html",
       "renderer.js",
+      "wallpapers.js",
       "style.css",
       "assets/**/*"
     ]
