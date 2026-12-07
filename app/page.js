@@ -12,7 +12,7 @@ const html = fs
 export default function Page() {
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: html }} />
+      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: html }} />
       <Scripts />
     </>
   );

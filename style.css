@@ -19,6 +19,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
   background: linear-gradient(160deg, #6b5b8c, #3a3a5c 60%, #24263b);
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   color: white;
   -webkit-user-select: none;
@@ -1028,6 +1029,7 @@ body.has-spotify .app {
 
 .settings-panel {
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow-y: auto;
 }
 
@@ -1146,4 +1148,49 @@ body.has-spotify .app {
   .spotify-track.scroll {
     animation: none;
   }
+}
+
+/* ---------- small screens / touch ---------- */
+
+@media (max-width: 520px) {
+  :root { --ring: clamp(190px, min(calc(100dvh - 420px), 78vw), 360px); }
+  .app {
+    padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+    box-sizing: border-box;
+    gap: clamp(14px, 3vh, 26px);
+  }
+  .modes { max-width: 100%; box-sizing: border-box; }
+  .mode-btn { padding-left: 12px; padding-right: 12px; font-size: 14px; }
+  .controls { max-width: 100%; box-sizing: border-box; }
+  .wp-panel, .settings-panel { max-width: calc(100vw - 24px); box-sizing: border-box; }
+}
+
+@media (max-width: 520px) and (max-height: 640px) {
+  :root { --ring: clamp(170px, calc(100dvh - 380px), 300px); }
+}
+
+/* Wallpaper picker becomes a bottom sheet on phones; tap outside to close. */
+@media (max-width: 520px) {
+  .wp-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    transform: none;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    background: rgba(16, 13, 30, 0.82);
+  }
+  .wp-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-height: 42vh;
+    max-height: 42dvh;
+  }
+}
+
+@media (max-width: 520px) {
+  .settings-panel { padding: 24px 20px; }
+  .settings-col select { padding: 11px 24px 11px 10px; font-size: 14px; background-position: right 8px center; }
 }

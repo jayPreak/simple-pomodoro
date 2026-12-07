@@ -1,5 +1,5 @@
 export const metadata = { title: 'Pomodoro', description: 'A Pomodoro timer with live wallpapers' };
-export const viewport = { width: 'device-width', initialScale: 1 };
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RootLayout({ children }) {
   return (
