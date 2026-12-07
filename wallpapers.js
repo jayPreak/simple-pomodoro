@@ -1047,7 +1047,7 @@
   // shared <video>/<img> layer, so the canvas never copies video frames.
   function mediaScene(item) {
     return {
-      id: item.id, name: item.name, res: 1, custom: true, type: item.type, url: item.url,
+      id: item.id, name: item.name, res: 1, custom: true, type: item.type, url: item.url, pos: item.pos || '50% 50%',
       colors: ['#1c1830', '#3a3560', '#6a5f9a'],
       make: () => ({ draw() {} }),
     };
@@ -1095,6 +1095,8 @@
   }
 
   function showMedia(scene) {
+    // Focal point so tall (phone) screens crop landscape media around its subject.
+    videoEl.style.objectPosition = imgEl.style.objectPosition = scene.pos || '50% 50%';
     if (scene.type === 'video') {
       imgEl.hidden = true;
       imgEl.removeAttribute('src');
